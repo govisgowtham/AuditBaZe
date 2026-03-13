@@ -1,0 +1,16 @@
+project_id = "qgyhjbiyhcjgfomfaull"
+
+[functions.document-share]
+verify_jwt = false
+
+[functions.send-otp]
+verify_jwt = false
+
+[functions.compliance-reminder]
+verify_jwt = false
+
+[functions.document-request]
+verify_jwt = false
+
+[functions.document-reminder]
+verify_jwt = false
