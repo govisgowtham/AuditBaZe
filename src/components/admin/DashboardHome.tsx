@@ -4,10 +4,8 @@ import {
   Users, Building2, FileText, AlertTriangle, CheckCircle2, Clock,
   Heart, Calendar, Activity, Bell, Plus, TrendingUp,
   Ticket, Receipt, UserCheck, Upload, ArrowUpRight, ArrowDownRight,
-  AlertCircle, Fingerprint, ClipboardCheck, Download
+  AlertCircle, Fingerprint, ClipboardCheck
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { generateBackendGuide } from "@/lib/generate-backend-guide";
 import type { Client, Business, Compliance, ActivityLog, DocumentSubfolder, DocumentFile } from "@/lib/supabase-types";
 import type { AdminPage } from "./AdminSidebar";
 import type { TicketRecord } from "./TicketModule";
@@ -162,17 +160,6 @@ const DashboardHome = ({ clients, businesses, compliance, activityLogs, subfolde
       .sort((a, b) => new Date(a.next_due_date!).getTime() - new Date(b.next_due_date!).getTime())
       .slice(0, 5);
   }, [compliance]);
-
-  const handleDownloadGuide = () => {
-    const guide = generateBackendGuide();
-    const blob = new Blob([guide], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `CA_DOC_VAULT_BACKEND_GUIDE.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
 
   const getBusinessName = (id: string) => businesses.find((b) => b.id === id)?.business_name || "Unknown";
 
@@ -452,27 +439,6 @@ const DashboardHome = ({ clients, businesses, compliance, activityLogs, subfolde
               </div>
             ))}
           </div>
-        </motion.div>
-
-        {/* Download Backend Guide */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="bg-card rounded-[10px] border border-border/60 p-6 flex flex-col sm:flex-row items-center gap-4"
-          style={{ boxShadow: "var(--shadow-card)" }}
-        >
-          <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <FileText className="w-6 h-6 text-primary" />
-          </div>
-          <div className="flex-1 text-center sm:text-left">
-            <h3 className="text-[14px] font-semibold text-foreground">Backend Integration Guide</h3>
-            <p className="text-[12px] text-muted-foreground mt-0.5">Complete documentation for database, APIs, storage, auth & deployment.</p>
-          </div>
-          <Button onClick={handleDownloadGuide} className="rounded-xl gap-2 flex-shrink-0">
-            <Download className="w-4 h-4" />
-            Download Guide
-          </Button>
         </motion.div>
       </div>
     </div>
